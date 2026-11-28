@@ -1,7 +1,6 @@
 from flask import Blueprint, request, jsonify
 from adzuna_integration import (
-    get_matched_internships_for_student,
-    sync_all_internships
+    get_matched_internships_for_student
 )
 
 internship_bp = Blueprint("internship_bp", __name__)
@@ -18,13 +17,3 @@ def get_internships():
     except Exception as e:
         print("Failed to fetch matched internships:", str(e))
         return jsonify({"error": "Could not load internships right now."}), 500
-
-
-@internship_bp.route("/sync", methods=["POST"])
-def sync():
-    try:
-        sync_all_internships()
-        return jsonify({"message": "Sync complete"})
-    except Exception as e:
-        print("SYNC ERROR:", str(e))
-        return jsonify({"error": "Sync failed", "detail": str(e)}), 500
